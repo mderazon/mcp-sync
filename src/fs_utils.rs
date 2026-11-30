@@ -36,6 +36,15 @@ pub fn atomic_write(dest_path: &Path, contents: &str) -> io::Result<bool> {
         f.sync_all()?;
     }
 
+    // Keep the existing file's permissions; a fresh temp file would get the default umask
+    // (e.g. ~/.claude.json is 0600 because it holds account data).
+    if let Ok(meta) = fs::metadata(dest_path)
+        && let Err(err) = fs::set_permissions(&temp_path, meta.permissions())
+    {
+        let _ = fs::remove_file(&temp_path);
+        return Err(err);
+    }
+
     // Atomic replace on Unix; handle existing file replace on Windows
     #[cfg(windows)]
     {
