@@ -1,4 +1,5 @@
 pub mod antigravity;
+pub mod claude;
 pub mod codex;
 pub mod opencode;
 pub mod pi;
@@ -9,6 +10,7 @@ use crate::config::CanonicalConfig;
 use crate::logger::Logger;
 
 pub use antigravity::AntigravityTarget;
+pub use claude::ClaudeTarget;
 pub use codex::CodexTarget;
 pub use opencode::OpenCodeTarget;
 pub use pi::PiTarget;
@@ -17,7 +19,7 @@ pub use zed::ZedTarget;
 
 /// Pluggable Target trait that all agent targets implement.
 pub trait Target: Send + Sync {
-    /// Identifier name for the target (e.g. "zed", "vscode", "antigravity", "opencode", "codex", "pi")
+    /// Identifier name for the target (e.g. "zed", "vscode", "antigravity", "opencode", "codex", "pi", "claude")
     fn name(&self) -> &'static str;
 
     /// Execute synchronization for this target
@@ -34,6 +36,7 @@ pub fn available_targets() -> Vec<Box<dyn Target>> {
         Box::new(OpenCodeTarget::new(None)),
         Box::new(CodexTarget::new(None)),
         Box::new(PiTarget::new(None)),
+        Box::new(ClaudeTarget::new(None)),
     ]
 }
 
