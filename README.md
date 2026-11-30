@@ -1,6 +1,6 @@
 # mcp-sync
 
-Single source of truth for MCP server configurations across **Zed**, **VSCode**, **Antigravity**, **OpenCode**, **Codex**, and **Pi**.
+Single source of truth for MCP server configurations across **Zed**, **VSCode**, **Antigravity**, **OpenCode**, **Codex**, **Pi**, and **Claude Code**.
 
 ## The Problem
 
@@ -14,6 +14,7 @@ Different AI editors and assistants use different JSON/TOML schemas for the exac
 | **OpenCode** | `~/.config/opencode/opencode.json` | `mcp` | `url` | Uses `command` array & `environment` object |
 | **Codex** | `~/.codex/config.toml` | `mcp_servers` | `url` | Format-preserving TOML, supports `enabled = false` |
 | **Pi** | `~/.pi/agent/mcp.json` | `mcpServers` | `url` | Plain JSON, preserves per-server `exposure`/`oauth`, `${ENV}` expansion |
+| **Claude Code** | `~/.claude.json` (or `$CLAUDE_CONFIG_DIR/.claude.json`) | `mcpServers` | `url` | Explicit `type: "stdio" \| "http" \| "sse"`; only the `mcpServers` key is rewritten; no per-server disable flag, so disabled servers are removed |
 
 `mcp-sync` reads a single canonical config (`~/.config/mcp/servers.json`) and generates the native configs for all targets.
 
@@ -89,7 +90,7 @@ mcp-sync --quiet
 
 - `-w, --watch`: Watch `~/.config/mcp/` directory for changes and re-sync automatically.
 - `-n, --dry-run`: Preview changes without modifying target files.
-- `-t, --target <list>`: Comma-separated target subset (`zed`, `vscode`, `antigravity`, `opencode`, `codex`, `pi`).
+- `-t, --target <list>`: Comma-separated target subset (`zed`, `vscode`, `antigravity`, `opencode`, `codex`, `pi`, `claude`).
 - `-c, --config <path>`: Custom canonical config path (default: `~/.config/mcp/servers.json`).
 - `-l, --log-file <path>`: Custom log path (default: `~/.local/state/mcp-sync/mcp-sync.log`).
 - `-q, --quiet`: Suppress stdout (errors still logged to stderr and file).
